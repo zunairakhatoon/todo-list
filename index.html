@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <main class="todo-container">
+    <header class="todo-header">
+      <p class="eyebrow">A LITTLE ORDER FOR THE DAY</p>
+      <h1>To&nbsp;<em>Do</em></h1>
+      <p class="task-counter" id="taskCounter" aria-live="polite">No tasks yet</p>
+    </header>
+
+    <form class="input-section" id="taskForm">
+      <label for="taskInput" class="visually-hidden">New task</label>
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="What needs doing?" autocomplete="off" />
+        <button type="submit" id="addTaskBtn" aria-label="Add task">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </form>
+
+    <ul id="taskList"></ul>
+
+    <p class="empty-state" id="emptyState">Your list is clear. Add your first task above.</p>
+
+    <button id="deleteAllBtn" class="delete-all-btn" type="button">Clear all tasks</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

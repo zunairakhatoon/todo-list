@@ -1,0 +1,256 @@
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root {
+  --ink: #2b2420;
+  --ink-soft: #7a6d67;
+  --paper: #fbf7f4;
+  --card: #ffffff;
+  --rose: #c98a94;
+  --rose-deep: #9c5a66;
+  --blush: #f6e9e6;
+  --line: rgba(43, 36, 32, 0.12);
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Work Sans", sans-serif;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: var(--font-body);
+  color: var(--ink);
+  position: relative;
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+/* soft blurred marble wash, kept subtle so it reads as texture, not a photo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('p1.jpg') center/cover no-repeat;
+  filter: blur(6px) saturate(1.05);
+  opacity: 0.9;
+  z-index: -2;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(251,247,244,0.25), rgba(251,247,244,0.45));
+  z-index: -1;
+}
+
+/* =========================================================
+   CARD
+   ========================================================= */
+.todo-container {
+  width: 100%;
+  max-width: 460px;
+  padding: 2.6rem 2.2rem 2.2rem;
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.68), rgba(255,255,255,0.78)),
+    url('p2.jpg') center/cover no-repeat;
+  box-shadow: 0 20px 50px rgba(43, 36, 32, 0.1);
+  border: 1px solid var(--line);
+}
+
+.todo-header { text-align: center; margin-bottom: 2rem; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--rose-deep);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.todo-header h1 {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.todo-header h1 em { color: var(--rose-deep); font-style: italic; }
+
+.task-counter {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+.input-section { margin-bottom: 1.6rem; }
+
+.input-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.85rem 1.1rem;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  outline: none;
+  background: var(--paper);
+  color: var(--ink);
+  transition: border-color 0.25s ease;
+}
+input[type="text"]::placeholder { color: var(--ink-soft); }
+input[type="text"]:focus { border-color: var(--rose); }
+
+#addTaskBtn {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--rose-deep);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+#addTaskBtn:hover { background: var(--rose); transform: translateY(-1px); }
+
+/* =========================================================
+   TASK LIST
+   ========================================================= */
+ul#taskList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+ul#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--blush);
+  border: 1px solid transparent;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+
+ul#taskList li.completed {
+  background: transparent;
+  border-color: var(--line);
+}
+ul#taskList li.completed .task-text {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+/* custom round checkbox */
+.check-circle {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #fff;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.check-circle i { font-size: 0.7rem; color: #fff; opacity: 0; transition: opacity 0.2s ease; }
+.check-circle.checked { background: var(--rose-deep); border-color: var(--rose-deep); }
+.check-circle.checked i { opacity: 1; }
+
+.task-text {
+  flex: 1;
+  text-align: left;
+  font-size: 0.98rem;
+  word-break: break-word;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.3rem;
+  flex-shrink: 0;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+.delete-btn:hover { color: var(--rose-deep); transform: scale(1.08); }
+
+.task-added { animation: fadeIn 0.35s ease-out; }
+.task-removing { animation: fadeOut 0.25s ease-in forwards; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+.empty-state {
+  display: none;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  padding: 1.6rem 0 0.6rem;
+}
+.empty-state.visible { display: block; }
+
+/* =========================================================
+   CLEAR ALL
+   ========================================================= */
+.delete-all-btn {
+  display: block;
+  margin: 1.4rem auto 0;
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.delete-all-btn:hover { color: var(--rose-deep); }
+
+@media (max-width: 480px) {
+  .todo-container { padding: 2rem 1.4rem; }
+  .todo-header h1 { font-size: 2.2rem; }
+}
